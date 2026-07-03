@@ -183,46 +183,50 @@ export default function CommuteMusicApp() {
         </div>
       )}
 
-      {selectedLine && (
-        <>
-          <div className="nav-buttons">
-            <button type="button" className="btn btn-outline" onClick={handleChangeLine}>
-              ← เปลี่ยนสาย ({selectedLine.shortName})
-            </button>
-          </div>
+      <div className="commute-layout">
+        {selectedLine && (
+          <div className="diagram-column">
+            <div className="nav-buttons">
+              <button type="button" className="btn btn-outline" onClick={handleChangeLine}>
+                ← เปลี่ยนสาย ({selectedLine.shortName})
+              </button>
+            </div>
 
-          <div className="line-diagram-scroll">
-            <LineDiagram
-              line={selectedLine}
-              fromId={fromId}
-              toId={toId}
-              activeStationId={activeStationId}
-              onTapStation={handleTapStation}
-            />
+            <div className="line-diagram-scroll">
+              <LineDiagram
+                line={selectedLine}
+                fromId={fromId}
+                toId={toId}
+                activeStationId={activeStationId}
+                onTapStation={handleTapStation}
+              />
+            </div>
           </div>
-        </>
-      )}
+        )}
 
-      <PlaybackControls
-        canPlay={canPlay}
-        playing={playing}
-        onTogglePlay={handleTogglePlay}
-        tempo={tempo}
-        onTempoChange={setTempo}
-        onShare={handleShare}
-        onRandom={handleRandomRoute}
-        shareStatus={shareStatus}
-        ticket={
-          selectedLine && route
-            ? {
-                lineShortName: selectedLine.shortName,
-                lineColor: selectedLine.color,
-                fromName: route[0].name,
-                toName: route[route.length - 1].name,
-              }
-            : null
-        }
-      />
+        <div className="controls-column">
+          <PlaybackControls
+            canPlay={canPlay}
+            playing={playing}
+            onTogglePlay={handleTogglePlay}
+            tempo={tempo}
+            onTempoChange={setTempo}
+            onShare={handleShare}
+            onRandom={handleRandomRoute}
+            shareStatus={shareStatus}
+            ticket={
+              selectedLine && route
+                ? {
+                    lineShortName: selectedLine.shortName,
+                    lineColor: selectedLine.color,
+                    fromName: route[0].name,
+                    toName: route[route.length - 1].name,
+                  }
+                : null
+            }
+          />
+        </div>
+      </div>
     </div>
   );
 }

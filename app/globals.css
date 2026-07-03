@@ -60,12 +60,15 @@ header.app-header h1 {
   font-size: 1.5rem;
   letter-spacing: 0.01em;
   margin: 0 0 6px;
+  text-wrap: balance;
 }
 
 header.app-header p {
-  margin: 0;
+  margin: 0 auto;
   color: rgba(255, 255, 255, 0.78);
   font-size: 0.85rem;
+  max-width: 34ch;
+  text-wrap: balance;
 }
 
 .nav-buttons {
@@ -89,6 +92,7 @@ header.app-header p {
   font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
+  text-wrap: pretty;
   box-shadow: 3px 3px 0 var(--ink);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
@@ -133,6 +137,30 @@ header.app-header .btn.btn-outline {
   padding: 7px 14px;
   margin: 0 auto;
   width: fit-content;
+  max-width: min(92vw, 380px);
+  text-wrap: balance;
+}
+
+/* --- desktop / mobile layout split ---
+   Mobile (default): everything is one vertical scroll — line picker, then
+   the diagram, then the playback controls/ticket, stacked in document order.
+   Desktop (>=1024px): the diagram gets a tall left column and the
+   playback controls + ticket form a right column, side by side, so both
+   are usable without scrolling past one another. The actual >=1024px
+   overrides live in the @media block at the end of this file, so they win
+   the cascade over the unconditional rules below (equal specificity —
+   source order decides). */
+
+.commute-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.diagram-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 /* --- line picker --- */
@@ -152,6 +180,7 @@ header.app-header .btn.btn-outline {
   font-weight: 800;
   color: #fff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  text-wrap: pretty;
   box-shadow: 4px 4px 0 var(--ink);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
@@ -170,8 +199,8 @@ header.app-header .btn.btn-outline {
   overflow-y: auto;
   border-radius: 18px;
   background: var(--card);
-  border: 2.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 3.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
   padding: 6px 0;
 }
 
@@ -277,6 +306,7 @@ header.app-header .btn.btn-outline {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  text-wrap: pretty;
 }
 
 .station-btn-interchange-mark {
@@ -316,14 +346,14 @@ header.app-header .btn.btn-outline {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  border: 3px solid var(--ink);
+  border: 3.5px solid var(--ink);
   background: var(--line-color);
   color: #fff;
   font-size: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
   transition: background-color 0.4s ease, transform 0.12s ease, box-shadow 0.12s ease;
 }
 
@@ -351,9 +381,10 @@ header.app-header .btn.btn-outline {
   display: flex;
   gap: 6px;
   background: var(--card);
-  border: 2.5px solid var(--ink);
+  border: 3.5px solid var(--ink);
   border-radius: 14px;
   padding: 5px;
+  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .segmented button {
@@ -366,6 +397,7 @@ header.app-header .btn.btn-outline {
   font-family: var(--font-display), sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
+  text-wrap: pretty;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -375,7 +407,7 @@ header.app-header .btn.btn-outline {
 }
 
 .toggle-btn {
-  border: 2.5px solid var(--ink);
+  border: 3.5px solid var(--ink);
   background: var(--card);
   color: var(--ink);
   padding: 12px 8px;
@@ -383,7 +415,8 @@ header.app-header .btn.btn-outline {
   font-family: var(--font-display), sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
-  box-shadow: 3px 3px 0 var(--ink);
+  text-wrap: pretty;
+  box-shadow: 6px 6px 0 var(--ink);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
@@ -404,9 +437,9 @@ header.app-header .btn.btn-outline {
   display: flex;
   align-items: stretch;
   background: var(--card);
-  border: 2.5px solid var(--ink);
+  border: 3.5px solid var(--ink);
   border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
   border-left: 10px solid var(--ticket-color);
   overflow: visible;
 }
@@ -485,6 +518,7 @@ header.app-header .btn.btn-outline {
   padding: 14px 16px;
   writing-mode: horizontal-tb;
   white-space: nowrap;
+  text-wrap: pretty;
 }
 
 footer.app-footer {
@@ -494,13 +528,63 @@ footer.app-footer {
   color: #6b7085;
 }
 
+.method-content {
+  max-width: 62ch;
+  margin: 0 auto;
+}
+
 .method-content h2 {
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
   font-size: 1.05rem;
   margin-top: 28px;
+  text-wrap: balance;
+}
+
+.method-content p {
+  text-wrap: pretty;
 }
 
 .method-content ul {
   padding-left: 20px;
+}
+
+/* --- desktop layout (>=1024px) ---
+   Placed last so these overrides win the cascade against the unconditional
+   mobile-first rules above (same specificity, later source wins). */
+
+@media (min-width: 1024px) {
+  main {
+    max-width: 960px;
+  }
+
+  .commute-layout {
+    display: grid;
+    grid-template-columns: minmax(320px, 420px) 1fr;
+    align-items: start;
+    gap: 28px;
+  }
+
+  /* no line picked yet: controls-column is the only grid item — let it
+     span both tracks instead of hugging the narrow left track. */
+  .controls-column:only-child {
+    grid-column: 1 / -1;
+    max-width: 480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .line-diagram-scroll {
+    max-height: 76vh;
+  }
+
+  .line-picker {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .line-picker-btn {
+    flex: 1 1 200px;
+  }
 }
