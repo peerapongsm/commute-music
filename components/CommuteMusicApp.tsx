@@ -10,6 +10,17 @@ import PlaybackControls from "./PlaybackControls";
 
 const LINES = getLines();
 
+/** Lightens a "#rrggbb" line color toward white, for soft background tints. */
+function lightenHex(hex: string, amount: number): string {
+  const clean = hex.replace("#", "");
+  const value = parseInt(clean, 16);
+  const r = (value >> 16) & 255;
+  const g = (value >> 8) & 255;
+  const b = value & 255;
+  const mix = (c: number) => Math.round(c + (255 - c) * amount);
+  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+}
+
 function randomStationPair(stationCount: number): [number, number] {
   const a = Math.floor(Math.random() * stationCount);
   let b = Math.floor(Math.random() * stationCount);
@@ -49,6 +60,26 @@ export default function CommuteMusicApp() {
   const selectedLine = selectedLineId ? getLineById(selectedLineId) : undefined;
   const route = selectedLine && fromId && toId ? getStationsBetween(selectedLine, fromId, toId) : null;
   const canPlay = !!route;
+
+  // header band + soft accents follow the selected line's color; reset to
+  // the neutral default when there's no line selected or on unmount.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (selectedLine) {
+      root.style.setProperty("--line-color", selectedLine.color);
+      root.style.setProperty("--line-color-soft", lightenHex(selectedLine.color, 0.85));
+    } else {
+      root.style.removeProperty("--line-color");
+      root.style.removeProperty("--line-color-soft");
+    }
+  }, [selectedLine]);
+
+  useEffect(() => {
+    return () => {
+      document.documentElement.style.removeProperty("--line-color");
+      document.documentElement.style.removeProperty("--line-color-soft");
+    };
+  }, []);
 
   function stopPlayback() {
     engineRef.current?.stop();
@@ -181,6 +212,16 @@ export default function CommuteMusicApp() {
         onShare={handleShare}
         onRandom={handleRandomRoute}
         shareStatus={shareStatus}
+        ticket={
+          selectedLine && route
+            ? {
+                lineShortName: selectedLine.shortName,
+                lineColor: selectedLine.color,
+                fromName: route[0].name,
+                toName: route[route.length - 1].name,
+              }
+            : null
+        }
       />
     </div>
   );

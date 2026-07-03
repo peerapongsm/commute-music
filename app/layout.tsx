@@ -1,5 +1,23 @@
 import type { Metadata } from "next";
+import { Prompt, Sarabun } from "next/font/google";
 import "./globals.css";
+
+// Display face for the transit-map masthead, buttons, and station labels —
+// bold geometric rounded, very Bangkok-transit-signage. Body face for longer
+// Thai copy (method page) — readable, not the generic Inter/Anuphan look.
+const prompt = Prompt({
+  subsets: ["thai", "latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sarabun = Sarabun({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "เพลงจากเส้นทางของคุณ",
@@ -8,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="th" className={`${prompt.variable} ${sarabun.variable}`}>
       <head>
         <script
           defer

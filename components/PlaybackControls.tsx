@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import type { Tempo } from "@/lib/encode";
 
 const TEMPO_LABELS: Record<Tempo, string> = {
@@ -7,6 +8,13 @@ const TEMPO_LABELS: Record<Tempo, string> = {
   2: "ปกติ",
   3: "เร็ว",
 };
+
+interface Ticket {
+  lineShortName: string;
+  lineColor: string;
+  fromName: string;
+  toName: string;
+}
 
 interface PlaybackControlsProps {
   canPlay: boolean;
@@ -17,6 +25,7 @@ interface PlaybackControlsProps {
   onShare: () => void;
   onRandom: () => void;
   shareStatus: "idle" | "copied";
+  ticket: Ticket | null;
 }
 
 export default function PlaybackControls({
@@ -28,6 +37,7 @@ export default function PlaybackControls({
   onShare,
   onRandom,
   shareStatus,
+  ticket,
 }: PlaybackControlsProps) {
   return (
     <div className="playback-controls">
@@ -56,14 +66,25 @@ export default function PlaybackControls({
         </div>
       </div>
 
-      <div className="toggle-row">
-        <button type="button" className="toggle-btn" onClick={onRandom}>
-          🎲 สุ่มเส้นทาง
-        </button>
-        <button type="button" className="toggle-btn" onClick={onShare} disabled={!canPlay}>
-          {shareStatus === "copied" ? "คัดลอกแล้ว!" : "🔗 แชร์"}
-        </button>
-      </div>
+      <button type="button" className="toggle-btn toggle-btn-random" onClick={onRandom}>
+        🎲 สุ่มเส้นทาง
+      </button>
+
+      {ticket && (
+        <div className="ticket" style={{ "--ticket-color": ticket.lineColor } as CSSProperties}>
+          <div className="ticket-main">
+            <span className="ticket-eyebrow">ตั๋วโดยสาร</span>
+            <span className="ticket-line">สาย{ticket.lineShortName}</span>
+            <span className="ticket-route">
+              {ticket.fromName} <span className="ticket-arrow">→</span> {ticket.toName}
+            </span>
+          </div>
+          <div className="ticket-divider" aria-hidden="true" />
+          <button type="button" className="ticket-share-btn" onClick={onShare} disabled={!canPlay}>
+            {shareStatus === "copied" ? "คัดลอกแล้ว!" : "🔗 แชร์เส้นทางนี้"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

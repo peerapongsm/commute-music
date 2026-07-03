@@ -8,10 +8,21 @@ body {
   margin: 0;
 }
 
+:root {
+  /* neutral defaults before a line is selected — overridden inline on
+     document.documentElement by CommuteMusicApp when a line is picked */
+  --line-color: #1b1e2b;
+  --line-color-soft: #e6e7ee;
+  --ink: #14161c;
+  --paper: #eef0f3;
+  --card: #ffffff;
+}
+
 body {
-  font-family: "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
-  background: #0b1120;
-  color: #e6ebf5;
+  font-family: var(--font-body), "Noto Sans Thai", "Sarabun", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(circle, rgba(20, 22, 28, 0.08) 1px, transparent 1px) 0 0 / 22px 22px, var(--paper);
+  color: var(--ink);
   line-height: 1.6;
 }
 
@@ -36,17 +47,24 @@ main {
 
 header.app-header {
   text-align: center;
-  padding-top: 12px;
+  padding: 22px 16px 20px;
+  background: var(--line-color);
+  color: #fff;
+  border-bottom: 3px solid var(--ink);
+  transition: background-color 0.4s ease;
 }
 
 header.app-header h1 {
-  font-size: 1.35rem;
-  margin: 0 0 4px;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 6px;
 }
 
 header.app-header p {
   margin: 0;
-  color: #8b97b3;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.85rem;
 }
 
@@ -54,7 +72,7 @@ header.app-header p {
   display: flex;
   gap: 8px;
   justify-content: center;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .btn {
@@ -63,18 +81,36 @@ header.app-header p {
   justify-content: center;
   gap: 6px;
   padding: 10px 16px;
-  border-radius: 10px;
-  border: none;
-  background: #1c2740;
-  color: #dfe6f5;
-  font-size: 0.9rem;
-  font-weight: 600;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* .btn-outline defaults to ink-on-white for use on the light paper body;
+   inside the colored header band it flips to white-on-color instead. */
 .btn.btn-outline {
-  background: transparent;
-  border: 1.5px solid #33456b;
-  color: #b9c6e6;
+  background: #fff;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+header.app-header .btn.btn-outline {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: #fff;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
 }
 
 /* --- commute app shell --- */
@@ -87,9 +123,16 @@ header.app-header p {
 
 .step-label {
   text-align: center;
-  font-size: 0.85rem;
-  color: #93a1c6;
-  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  margin: 0 auto;
+  width: fit-content;
 }
 
 /* --- line picker --- */
@@ -97,18 +140,25 @@ header.app-header p {
 .line-picker {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .line-picker-btn {
-  border: none;
-  border-radius: 12px;
-  padding: 16px;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #06110a;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 18px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.line-picker-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 /* --- line diagram --- */
@@ -118,9 +168,10 @@ header.app-header p {
   justify-content: center;
   max-height: 60vh;
   overflow-y: auto;
-  border-radius: 16px;
-  background: #0f1730;
-  border: 1px solid #1e2a4a;
+  border-radius: 18px;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
   padding: 6px 0;
 }
 
@@ -139,8 +190,63 @@ header.app-header p {
   transition: r 0.15s ease;
 }
 
-.station-dot-active {
-  filter: drop-shadow(0 0 6px currentColor);
+@media (prefers-reduced-motion: no-preference) {
+  .station-dot-active circle,
+  circle.station-dot-active {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stationPulse 0.6s ease-in-out infinite;
+  }
+}
+
+@keyframes stationPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+/* --- floating note particles --- */
+
+.note-particle-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.note-particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px #fff;
+  animation: notePop 0.9s ease-out forwards;
+}
+
+.note-particle-big {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes notePop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -62px) scale(0.6);
+    opacity: 0;
+  }
 }
 
 .line-diagram-buttons {
@@ -156,11 +262,12 @@ header.app-header p {
   align-items: center;
   min-height: 40px;
   padding: 4px 10px 4px 24px;
-  background: rgba(255, 255, 255, 0.03);
+  background: transparent;
   border: none;
   border-radius: 10px;
-  color: #c3cce6;
+  color: var(--ink);
   font-size: 0.72rem;
+  font-weight: 500;
   line-height: 1.2;
   text-align: left;
 }
@@ -173,23 +280,23 @@ header.app-header p {
 }
 
 .station-btn-interchange-mark {
-  color: #f2c94c;
+  color: #b8860b;
 }
 
 .station-btn-tag {
-  color: #7cd6ff;
-  font-weight: 600;
+  color: #0a6ba8;
+  font-weight: 700;
 }
 
 .station-btn-selected {
-  background: rgba(124, 214, 255, 0.14);
-  color: #fff;
-  font-weight: 600;
+  background: var(--line-color-soft);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .station-btn-active {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  background: var(--line-color-soft);
+  box-shadow: inset 0 0 0 2px var(--line-color);
 }
 
 /* --- playback controls --- */
@@ -209,18 +316,20 @@ header.app-header p {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  border: none;
-  background: radial-gradient(circle at 35% 30%, #3a6ea8, #1f3f66);
+  border: 3px solid var(--ink);
+  background: var(--line-color);
   color: #fff;
   font-size: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 30px rgba(30, 70, 130, 0.45);
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: background-color 0.4s ease, transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.play-button:active {
-  transform: scale(0.97);
+.play-button:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .control-group {
@@ -232,58 +341,162 @@ header.app-header p {
 .control-label {
   display: flex;
   justify-content: space-between;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
   font-size: 0.85rem;
-  color: #aab6d4;
+  color: var(--ink);
 }
 
 .segmented {
   display: flex;
   gap: 6px;
-  background: #131b30;
-  border-radius: 12px;
-  padding: 4px;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 5px;
 }
 
 .segmented button {
   flex: 1;
   border: none;
   background: transparent;
-  color: #97a4c4;
+  color: var(--ink);
   padding: 10px 6px;
-  border-radius: 9px;
+  border-radius: 10px;
+  font-family: var(--font-display), sans-serif;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .segmented button[aria-pressed="true"] {
-  background: #2b3c60;
+  background: var(--line-color);
   color: #fff;
 }
 
-.toggle-row {
-  display: flex;
-  gap: 10px;
+.toggle-btn {
+  border: 2.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  padding: 12px 8px;
+  border-radius: 14px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-.toggle-btn {
+.toggle-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.toggle-btn-random {
+  width: 100%;
+}
+
+/* --- share ticket --- */
+
+.ticket {
+  --ticket-color: var(--line-color);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+  border-left: 10px solid var(--ticket-color);
+  overflow: visible;
+}
+
+.ticket-main {
   flex: 1;
-  border: 1.5px solid #253254;
-  background: #131b30;
-  color: #dfe6f5;
-  padding: 12px 8px;
-  border-radius: 12px;
-  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 12px;
+  min-width: 0;
+}
+
+.ticket-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7085;
+  text-transform: uppercase;
+}
+
+.ticket-line {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ticket-color);
+}
+
+.ticket-route {
+  font-size: 0.82rem;
   font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-arrow {
+  color: #6b7085;
+}
+
+.ticket-divider {
+  position: relative;
+  width: 0;
+  border-left: 2px dashed #c7cad4;
+  margin: 10px 0;
+}
+
+.ticket-divider::before,
+.ticket-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--paper);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.ticket-divider::before {
+  top: -18px;
+}
+
+.ticket-divider::after {
+  bottom: -18px;
+}
+
+.ticket-share-btn {
+  border: none;
+  background: transparent;
+  color: var(--ticket-color);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 14px 16px;
+  writing-mode: horizontal-tb;
+  white-space: nowrap;
 }
 
 footer.app-footer {
   text-align: center;
   padding: 24px 16px 8px;
   font-size: 0.78rem;
-  color: #566082;
+  color: #6b7085;
 }
 
 .method-content h2 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
   font-size: 1.05rem;
   margin-top: 28px;
 }
