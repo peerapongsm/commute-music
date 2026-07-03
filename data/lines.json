@@ -1,0 +1,101 @@
+{
+  "lines": [
+    {
+      "id": "sukhumvit",
+      "name": "BTS สุขุมวิท",
+      "shortName": "สุขุมวิท",
+      "color": "#7CB342",
+      "timbre": "pluck",
+      "stations": [
+        { "id": "sukhumvit-mo-chit", "name": "หมอชิต" },
+        { "id": "sukhumvit-saphan-khwai", "name": "สะพานควาย" },
+        { "id": "sukhumvit-ari", "name": "อารีย์" },
+        { "id": "sukhumvit-sanam-pao", "name": "สนามเป้า" },
+        { "id": "sukhumvit-victory-monument", "name": "อนุสาวรีย์ชัยสมรภูมิ" },
+        { "id": "sukhumvit-phaya-thai", "name": "พญาไท", "interchange": ["arl-phaya-thai"] },
+        { "id": "sukhumvit-ratchathewi", "name": "ราชเทวี" },
+        { "id": "sukhumvit-siam", "name": "สยาม", "interchange": ["silom-siam"] },
+        { "id": "sukhumvit-chit-lom", "name": "ชิดลม" },
+        { "id": "sukhumvit-phloen-chit", "name": "เพลินจิต" },
+        { "id": "sukhumvit-nana", "name": "นานา" },
+        { "id": "sukhumvit-asok", "name": "อโศก", "interchange": ["blue-sukhumvit"] },
+        { "id": "sukhumvit-phrom-phong", "name": "พร้อมพงษ์" },
+        { "id": "sukhumvit-thong-lo", "name": "ทองหล่อ" },
+        { "id": "sukhumvit-ekkamai", "name": "เอกมัย" },
+        { "id": "sukhumvit-phra-khanong", "name": "พระโขนง" },
+        { "id": "sukhumvit-on-nut", "name": "อ่อนนุช" },
+        { "id": "sukhumvit-bang-chak", "name": "บางจาก" },
+        { "id": "sukhumvit-punnawithi", "name": "ปุณณวิถี" },
+        { "id": "sukhumvit-udom-suk", "name": "อุดมสุข" },
+        { "id": "sukhumvit-bang-na", "name": "บางนา" },
+        { "id": "sukhumvit-bearing", "name": "แบริ่ง" }
+      ]
+    },
+    {
+      "id": "silom",
+      "name": "BTS สีลม",
+      "shortName": "สีลม",
+      "color": "#00693E",
+      "timbre": "marimba",
+      "stations": [
+        { "id": "silom-national-stadium", "name": "สนามกีฬาแห่งชาติ" },
+        { "id": "silom-siam", "name": "สยาม", "interchange": ["sukhumvit-siam"] },
+        { "id": "silom-ratchadamri", "name": "ราชดำริ" },
+        { "id": "silom-sala-daeng", "name": "ศาลาแดง", "interchange": ["blue-si-lom"] },
+        { "id": "silom-chong-nonsi", "name": "ช่องนนทรี" },
+        { "id": "silom-surasak", "name": "สุรศักดิ์" },
+        { "id": "silom-saphan-taksin", "name": "สะพานตากสิน" },
+        { "id": "silom-krung-thon-buri", "name": "กรุงธนบุรี" },
+        { "id": "silom-wongwian-yai", "name": "วงเวียนใหญ่" },
+        { "id": "silom-pho-nimit", "name": "โพธิ์นิมิตร" },
+        { "id": "silom-talat-phlu", "name": "ตลาดพลู" },
+        { "id": "silom-wutthakat", "name": "วุฒากาศ" },
+        { "id": "silom-bang-wa", "name": "บางหว้า" }
+      ]
+    },
+    {
+      "id": "blue",
+      "name": "MRT สายสีน้ำเงิน",
+      "shortName": "สีน้ำเงิน",
+      "color": "#1E4C9A",
+      "timbre": "bell",
+      "stations": [
+        { "id": "blue-bang-sue", "name": "บางซื่อ" },
+        { "id": "blue-kamphaeng-phet", "name": "กำแพงเพชร" },
+        { "id": "blue-chatuchak-park", "name": "สวนจตุจักร" },
+        { "id": "blue-phahon-yothin", "name": "พหลโยธิน" },
+        { "id": "blue-lat-phrao", "name": "ลาดพร้าว" },
+        { "id": "blue-ratchadaphisek", "name": "รัชดาภิเษก" },
+        { "id": "blue-sutthisan", "name": "สุทธิสาร" },
+        { "id": "blue-huai-khwang", "name": "ห้วยขวาง" },
+        { "id": "blue-thailand-cultural-centre", "name": "ศูนย์วัฒนธรรมแห่งประเทศไทย" },
+        { "id": "blue-phra-ram-9", "name": "พระราม 9" },
+        { "id": "blue-phetchaburi", "name": "เพชรบุรี", "interchange": ["arl-makkasan"] },
+        { "id": "blue-sukhumvit", "name": "สุขุมวิท", "interchange": ["sukhumvit-asok"] },
+        { "id": "blue-queen-sirikit", "name": "ศูนย์การประชุมแห่งชาติสิริกิติ์" },
+        { "id": "blue-khlong-toei", "name": "คลองเตย" },
+        { "id": "blue-lumphini", "name": "ลุมพินี" },
+        { "id": "blue-si-lom", "name": "สีลม", "interchange": ["silom-sala-daeng"] },
+        { "id": "blue-sam-yan", "name": "สามย่าน" },
+        { "id": "blue-hua-lamphong", "name": "หัวลำโพง" }
+      ]
+    },
+    {
+      "id": "arl",
+      "name": "แอร์พอร์ต เรล ลิงก์",
+      "shortName": "ARL",
+      "color": "#C8102E",
+      "timbre": "pad",
+      "stations": [
+        { "id": "arl-phaya-thai", "name": "พญาไท", "interchange": ["sukhumvit-phaya-thai"] },
+        { "id": "arl-ratchaprarop", "name": "ราชปรารภ" },
+        { "id": "arl-makkasan", "name": "มักกะสัน", "interchange": ["blue-phetchaburi"] },
+        { "id": "arl-ramkhamhaeng", "name": "รามคำแหง" },
+        { "id": "arl-hua-mak", "name": "หัวหมาก" },
+        { "id": "arl-ban-thap-chang", "name": "บ้านทับช้าง" },
+        { "id": "arl-lat-krabang", "name": "ลาดกระบัง" },
+        { "id": "arl-suvarnabhumi", "name": "สุวรรณภูมิ" }
+      ]
+    }
+  ]
+}
